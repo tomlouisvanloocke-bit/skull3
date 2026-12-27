@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skull King">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Skull King en ligne</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#e2e8f0;min-height:100vh;padding:20px 14px;font-size:15px}
+.wrap{max-width:980px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:1.6rem;font-weight:700;letter-spacing:-.02em;color:#f8fafc}
+#info{color:#94a3b8;font-size:.9rem}
+.panel{background:#111c30;border:1px solid #223150;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.panel summary{cursor:pointer;font-weight:600;color:#cbd5e1}
+.panel ul,.panel ol{margin:8px 0;padding-left:20px;line-height:1.5;color:#cbd5e1}
+.panel b{color:#f1f5f9}
+.center{text-align:center}
+.row{margin:8px 0}
+input[type=text]{padding:9px 11px;border-radius:9px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;font-size:1rem;width:min(240px,100%);text-transform:none}
+.code{letter-spacing:.2em;text-transform:uppercase;width:150px;text-align:center;font-weight:700}
+label{color:#cbd5e1}
+button{background:#6366f1;color:#fff;border:0;border-radius:9px;padding:9px 16px;font:600 .95rem Inter,sans-serif;cursor:pointer;margin:3px;transition:transform .12s,background .15s}
+button:hover:not(:disabled){background:#4f46e5}
+button:active:not(:disabled){transform:scale(.95)}
+button:disabled{opacity:.3;cursor:default}
+button.ghost{background:#1e293b;color:#cbd5e1;border:1px solid #334155}
+.err{color:#fca5a5;min-height:1.2em;margin-top:8px;font-size:.9rem}
+.plist{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.plist li{background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 12px;font-size:.9rem}
+.plist li.off{opacity:.45}
+.codebig{font-size:2rem;font-weight:700;letter-spacing:.25em;color:#a5b4fc;margin:6px 0}
+.seats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}
+.seat{position:relative;min-width:130px;flex:1 1 130px;max-width:200px;background:#111c30;border:1px solid #223150;border-radius:12px;padding:10px 12px;text-align:center;transition:border-color .25s}
+.seat.me{border-color:#4f46e5}
+.seat.active{animation:pulse 1.6s infinite;border-color:#818cf8}
+.seat.winner{animation:goldFlash 1s ease;border-color:#facc15}
+.seat.pop .sscore{animation:pop .5s ease}
+.seat.off{opacity:.5}
+.sname{font-weight:600;color:#f1f5f9}
+.snums{display:flex;justify-content:center;gap:10px;font-size:.8rem;color:#94a3b8;margin:4px 0}
+.snums b{color:#e2e8f0}
+.sscore{font-size:1.4rem;font-weight:700;color:#f8fafc}
+.felt{position:relative;min-height:220px;border-radius:24px;background:radial-gradient(ellipse at center,#1f3b63 0%,#12233d 70%);border:1px solid #2b4a78;box-shadow:inset 0 0 40px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;margin-bottom:14px}
+.status{min-height:1.5em;font-weight:600;color:#a5b4fc;text-align:center;margin-bottom:10px}
+.status.flash{animation:flashIn .35s ease}
+.trick{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:116px;align-items:flex-start}
+.slot{display:flex;flex-direction:column;align-items:center;gap:4px}
+.slot.play-in{animation:playIn .4s ease both}
+.slot.sweep{animation:sweep .6s ease forwards}
+.who{font-size:.75rem;color:#94a3b8}
+.ctrl{min-height:44px;text-align:center;margin-bottom:12px}
+.hand-area .label{font-size:.85rem;color:#94a3b8;margin-bottom:6px;text-align:center}
+.hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:112px}
+.card{width:76px;height:108px;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:space-between;padding:7px;font-size:.7rem;font-weight:600;color:#fff;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.4);user-select:none;transition:transform .15s,box-shadow .15s}
+.card .top{opacity:.9}
+.card .v{font-size:1.2rem;line-height:1.1;display:flex;align-items:center;justify-content:center;flex:1;padding:0 2px}
+.card.ok{cursor:pointer}
+.card.ok:hover{transform:translateY(-8px);box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.card.no{opacity:.4;filter:grayscale(.4)}
+.card.deal{animation:dealIn .45s ease both}
+.s-jaune{background:#eab308;color:#1c1917}
+.s-vert{background:#16a34a}
+.s-violet{background:#9333ea}
+.s-noir{background:#18181b;border:1px solid #52525b}
+.s-spe{background:#0ea5e9}
+.small{font-size:.85rem;color:#94a3b8}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;text-align:center;border-bottom:1px solid #334155;color:#cbd5e1;font-size:.9rem}
+@keyframes dealIn{from{opacity:0;transform:translateY(30px) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes playIn{from{opacity:0;transform:translateY(30px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes sweep{to{opacity:0;transform:scale(.7) translateY(-30px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(129,140,248,.6)}50%{box-shadow:0 0 0 8px rgba(129,140,248,0)}}
+@keyframes goldFlash{0%{box-shadow:0 0 0 0 rgba(250,204,21,0)}40%{box-shadow:0 0 22px 4px rgba(250,204,21,.8)}100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes flashIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:560px){.seat{min-width:100px;flex:1 1 100px}.card{width:64px;height:92px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Skull King en ligne</h1>
+    <div id="info" hidden></div>
+  </header>
+
+  <!-- Accueil : créer ou rejoindre une salle -->
+  <section id="lobby" class="panel center">
+    <div class="row"><input type="text" id="name" placeholder="Votre pseudo" maxlength="16"></div>
+    <div class="row"><label><input type="checkbox" id="ext"> Kraken et Baleine blanche</label></div>
+    <div class="row"><button onclick="createRoom()">Créer une salle</button></div>
+    <div class="row">ou</div>
+    <div class="row"><input type="text" id="code" class="code" placeholder="CODE" maxlength="4"> <button class="ghost" onclick="joinRoom()">Rejoindre</button></div>
+    <div id="lobbyErr" class="err"></div>
+  </section>
+
+  <details class="panel" open>
+    <summary>Comment jouer (en 1 minute)</summary>
+    <ol>
+      <li><b>Le but</b> : marquer le plus de points possible sur 10 manches maximum.</li>
+      <li><b>Une manche</b> : la manche 1 donne 1 carte à chacun, la manche 2 donne 2 cartes, et ainsi de suite.</li>
+      <li><b>Annoncer</b> : avant de jouer, chacun annonce combien de <b>plis</b> il pense gagner exactement. Un pli = un tour où chacun pose une carte.</li>
+      <li><b>Jouer</b> : le premier joueur pose une carte, puis les autres dans l'ordre. Si vous avez la couleur demandée, vous devez la jouer.</li>
+      <li><b>Gagner le pli</b> : la carte la plus forte l'emporte (voir l'ordre plus bas). Le gagnant ouvre le pli suivant.</li>
+      <li><b>Score</b> : annonce réussie = <b>+20 points par pli</b> annoncé (0 pli annoncé réussi = +10 × numéro de la manche). Annonce ratée = <b>-10 points par pli d'écart</b> (0 raté = -10 × numéro de la manche).</li>
+      <li><b>Bonus</b> (si votre annonce est réussie) : Sirène qui prend le Skull King +40, Pirate qui prend le Skull King +30, Skull King qui prend chaque Pirate +30, 14 d'Atout gagné +10.</li>
+      <li><b>Astuce</b> : annoncer 0 est souvent le plus sûr. Si l'annonce interdite apparaît, c'est que le total des annonces ne doit pas égaler le nombre de cartes de la manche.</li>
+    </ol>
+  </details>
+
+  <!-- Salle d'attente -->
+  <section id="room" class="panel center" hidden>
+    <div class="small">Code de la salle</div>
+    <div id="roomCode" class="codebig"></div>
+    <div class="small">Partagez ce code à vos amis. Ils l'entrent sur leur téléphone.</div>
+    <ul id="plist" class="plist"></ul>
+    <div class="row" id="botRow"><button class="ghost" onclick="addBot()">+ Ajouter un bot</button> <button class="ghost" onclick="removeBot()">- Retirer un bot</button></div>
+    <div class="row"><button id="startBtn" onclick="startGame()">Lancer la partie</button></div>
+    <div id="roomMsg" class="small"></div>
+    <div id="roomErr" class="err"></div>
+  </section>
+
+  <!-- Partie -->
+  <section id="game" hidden>
+    <div id="seats" class="seats"></div>
+    <div class="felt">
+      <div id="status" class="status"></div>
+      <div id="trick" class="trick"></div>
+    </div>
+    <div id="ctrl" class="ctrl"></div>
+    <div id="gameErr" class="err"></div>
+    <div class="hand-area">
+      <div class="label">Votre main</div>
+      <div id="hand" class="hand"></div>
+    </div>
+    <details class="panel" open>
+      <summary>Journal des manches</summary>
+      <div id="journal" style="margin-top:10px"></div>
+    </details>
+  </section>
+
+  <details class="panel">
+    <summary>Ordre de puissance des cartes (du plus fort au plus faible)</summary>
+    <ol>
+      <li><b>Skull King</b> : bat les Pirates, mais est battu par les Sirènes.</li>
+      <li><b>Pirates</b> (5 cartes) : battent les Sirènes, mais sont battus par le Skull King.</li>
+      <li><b>Sirènes</b> (2 cartes) : battent le Skull King, mais sont battues par les Pirates.</li>
+      <li><b>Atout (Noir)</b> de 14 à 1 : bat toutes les couleurs.</li>
+      <li><b>Jaune, Vert, Violet</b> de 14 à 1 : seule la couleur demandée par la première carte numérotée compte.</li>
+      <li><b>Fuites</b> (5 cartes) : perdent contre tout le reste. Elles servent à se défausser.</li>
+    </ol>
+    <ul>
+      <li>Si le Skull King, un Pirate et une Sirène sont dans le même pli, la première spéciale jouée gagne.</li>
+      <li><b>Tigresse</b> : vous choisissez en la jouant si elle vaut Pirate ou Fuite.</li>
+      <li><b>Kraken</b> (extension) : annule le pli, personne ne le gagne. <b>Baleine blanche</b> (extension) : retire tous les numéros du pli.</li>
+    </ul>
+  </details>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+const socket = io();
+const $ = id => document.getElementById(id);
+const SUITNAME = { jaune: 'Jaune', vert: 'Vert', violet: 'Violet', noir: 'Atout' };
+let S = null;        // dernier état reçu du serveur
+let shown = 0;       // cartes du pli déjà animées
+let lastDeal = 0;    // dernière manche distribuée (animation)
+let lastScores = [];
+let pendingIdx = null;
+
+function lab(c) {
+  if (c.t === 'num') return String(c.v);
+  if (c.t === 'tigress') return 'Tigresse' + (c.as ? ' (' + (c.as === 'pirate' ? 'Pirate' : 'Fuite') + ')' : '');
+  return { pirate: 'Pirate', mermaid: 'Sirène', sk: 'Skull King', escape: 'Fuite', kraken: 'Kraken', whale: 'Baleine blanche' }[c.t];
+}
+function cardHTML(c, xc = '', attr = '', style = '') {
+  const top = c.t === 'num' ? SUITNAME[c.s] : 'Spécial';
+  const cl = c.t === 'num' ? 's-' + c.s : 's-spe';
+  return `<div class="card ${cl} ${xc}" ${attr} style="${style}"><span class="top">${top}</span><div class="v">${lab(c)}</div></div>`;
+}
+function nameOf(i) { return S.players[i] ? S.players[i].name : '?'; }
+function err(id, msg) { $(id).textContent = msg || ''; }
+
+// --- Actions ---
+function createRoom() {
+  const name = $('name').value.trim();
+  if (!name) return err('lobbyErr', 'Entrez un pseudo.');
+  socket.emit('create', { name, ext: $('ext').checked }, r => { if (r && r.error) err('lobbyErr', r.error); });
+}
+function joinRoom() {
+  const name = $('name').value.trim();
+  const code = $('code').value.trim().toUpperCase();
+  if (!name) return err('lobbyErr', 'Entrez un pseudo.');
+  if (!code) return err('lobbyErr', 'Entrez le code de la salle.');
+  socket.emit('join', { code, name }, r => { if (r && r.error) err('lobbyErr', r.error); });
+}
+function addBot() {
+  socket.emit('addBot', { code: S.code }, r => { if (r && r.error) err('roomErr', r.error); });
+}
+function removeBot() {
+  socket.emit('removeBot', { code: S.code }, r => { if (r && r.error) err('roomErr', r.error); });
+}
+function startGame() {
+  socket.emit('start', { code: S.code }, r => { if (r && r.error) err('roomErr', r.error); });
+}
+function bid(v) {
+  socket.emit('bid', { code: S.code, v }, r => { if (r && r.error) err('gameErr', r.error); });
+}
+function playIdx(idx, as) {
+  socket.emit('play', { code: S.code, idx, as }, r => { if (r && r.error) err('gameErr', r.error); });
+}
+function humanPlay(idx) {
+  if (!S.legal.includes(idx)) return;
+  if (S.hand[idx].t === 'tigress') { pendingIdx = idx; render(); return; }
+  playIdx(idx, 'escape');
+}
+function chooseTigress(as) {
+  const idx = pendingIdx; pendingIdx = null;
+  playIdx(idx, as);
+}
+function nextRound() {
+  socket.emit('next', { code: S.code }, r => { if (r && r.error) err('gameErr', r.error); });
+}
+
+// --- Réception de l'état ---
+socket.on('state', s => {
+  S = s;
+  err('lobbyErr', ''); err('roomErr', ''); err('gameErr', '');
+  render();
+});
+
+// --- Rendu ---
+function render() {
+  if (!S || !S.code) {
+    $('lobby').hidden = false; $('room').hidden = true; $('game').hidden = true; $('info').hidden = true;
+    return;
+  }
+  if (!S.started) {
+    $('lobby').hidden = true; $('room').hidden = false; $('game').hidden = true; $('info').hidden = true;
+    $('roomCode').textContent = S.code;
+    $('plist').innerHTML = S.players.map(p => `<li class="${p.connected ? '' : 'off'}">${p.bot ? '🤖 ' : ''}${p.name}</li>`).join('');
+    $('startBtn').hidden = !S.isHost;
+    $('botRow').hidden = !S.isHost;
+    $('roomMsg').textContent = S.isHost
+      ? (S.players.length < 2 ? 'Il faut au moins 2 joueurs (ajoutez des bots si besoin).' : 'Vous pouvez lancer la partie.')
+      : "En attente du créateur de la salle...";
+    return;
+  }
+  $('lobby').hidden = true; $('room').hidden = true; $('game').hidden = false; $('info').hidden = false;
+  $('info').textContent = `Manche ${Math.min(S.round, S.maxRounds)} / ${S.maxRounds} · code ${S.code}`;
+  renderSeats();
+  renderTrick();
+  renderHand();
+  renderCtrl();
+  renderStatus();
+  renderJournal();
+}
+function seatHTML(i) {
+  const p = S.players[i];
+  const cls = ['seat'];
+  if (i === S.me) cls.push('me');
+  if (S.phase === 'play' && S.turn === i) cls.push('active');
+  if (S.phase === 'resolve' && S.lastWinner === i) cls.push('winner');
+  if (!p.connected) cls.push('off');
+  if (lastScores[i] !== undefined && lastScores[i] !== S.score[i]) cls.push('pop');
+  const bid = S.bids[i] === null ? '–' : S.bids[i];
+  return `<div class="${cls.join(' ')}" id="seat${i}"><div class="sname">${p.name}${i === S.me ? ' (vous)' : ''}</div><div class="snums"><span>Annonce <b>${bid}</b></span><span>Plis <b>${S.won[i]}</b></span></div><div class="sscore">${S.score[i]}</div></div>`;
+}
+function renderSeats() {
+  $('seats').innerHTML = S.players.map((_, i) => seatHTML(i)).join('');
+  lastScores = S.score.slice();
+}
+function renderTrick() {
+  if (S.trick.length < shown) shown = S.trick.length;
+  if (S.trick.length === 0) shown = 0;
+  $('trick').innerHTML = S.trick.map((e, i) =>
+    `<div class="slot ${i >= shown ? 'play-in' : ''}">${cardHTML(e.c)}<div class="who">${nameOf(e.p)}</div></div>`).join('');
+  shown = S.trick.length;
+}
+function renderHand() {
+  const animate = lastDeal !== S.round && S.hand.length > 0;
+  if (animate) lastDeal = S.round;
+  $('hand').innerHTML = S.hand.map((c, k) => {
+    const ok = S.legal.includes(k);
+    const cls = (ok ? 'ok' : 'no') + (animate ? ' deal' : '');
+    const style = animate ? `animation-delay:${k * 70}ms` : '';
+    return cardHTML(c, cls, ok ? `onclick="humanPlay(${k})"` : '', style);
+  }).join('');
+}
+function renderCtrl() {
+  let c = '';
+  if (S.phase === 'bid' && S.bidTurn === S.me) {
+    c += '<div class="small" style="margin-bottom:6px">Vos plis annoncés (de 0 à ' + S.round + ')</div>';
+    for (let v = 0; v <= S.round; v++) c += `<button ${v === S.forbidden ? 'disabled' : ''} onclick="bid(${v})">${v}</button>`;
+    if (S.forbidden >= 0) c += `<div class="small" style="margin-top:6px">Vous ne pouvez pas annoncer ${S.forbidden}.</div>`;
+  } else if (pendingIdx !== null && S.phase === 'play' && S.turn === S.me) {
+    c += '<div class="small" style="margin-bottom:6px">La Tigresse, vous la jouez comme :</div><button onclick="chooseTigress(\'pirate\')">Pirate</button><button onclick="chooseTigress(\'escape\')">Fuite</button>';
+  } else if (S.phase === 'roundEnd') {
+    c += '<div class="small" style="margin-bottom:8px">' + S.players.map((p, i) => p.name + ' : ' + (S.delta[i] >= 0 ? '+' : '') + S.delta[i]).join(' · ') + '</div>';
+    c += `<button onclick="nextRound()">${S.round >= S.maxRounds ? 'Voir le classement' : 'Manche suivante'}</button>`;
+  } else if (S.phase === 'over') {
+    const order = S.players.map((p, i) => ({ n: p.name, s: S.score[i] })).sort((a, b) => b.s - a.s);
+    c += '<div style="font-size:1.1rem;font-weight:700;margin-bottom:6px">Vainqueur : ' + order[0].n + ' (' + order[0].s + ' pts)</div>';
+    c += '<button onclick="location.reload()">Nouvelle partie</button>';
+  }
+  $('ctrl').innerHTML = c;
+}
+function renderStatus() {
+  let t = '';
+  if (S.phase === 'bid') t = S.bidTurn === S.me ? "À vous d'annoncer." : 'En attente de ' + nameOf(S.bidTurn) + ' pour annoncer.';
+  else if (S.phase === 'play') t = S.turn === S.me ? 'À vous de jouer.' : 'Tour de ' + nameOf(S.turn) + '.';
+  else if (S.phase === 'resolve') t = (S.trick.length === 0 ? '' : '') + nameOf(S.lastWinner) + ' remporte le pli.';
+  else if (S.phase === 'roundEnd') t = 'Fin de la manche ' + S.round + '.';
+  else if (S.phase === 'over') t = 'Partie terminée.';
+  const el = $('status');
+  if (el.textContent !== t) {
+    el.textContent = t;
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }
+}
+function renderJournal() {
+  const el = $('journal');
+  if (!S.log || !S.log.length) { el.innerHTML = '<span class="small">Aucune manche terminée.</span>'; return; }
+  let h = '<table><tr><th>Manche</th>' + S.players.map(p => '<th>' + p.name + '</th>').join('') + '</tr>';
+  S.log.forEach(l => {
+    h += '<tr><td>' + l.manche + '</td>' + l.joueurs.map(j => '<td>' + j.annonce + '/' + j.plis + ' (' + (j.gain >= 0 ? '+' : '') + j.gain + ') = ' + j.score + '</td>').join('') + '</tr>';
+  });
+  h += '</table><div class="small">Format : annonce/plis (gain) = total</div>';
+  el.innerHTML = h;
+}
+</script>
+</body>
+</html>
