@@ -85,6 +85,56 @@ th,td{padding:8px;text-align:center;border-bottom:1px solid #334155;color:#cbd5e
 @keyframes flashIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:560px){.seat{min-width:100px;flex:1 1 100px}.card{width:64px;height:92px}}
+
+/* ===== Accueil : design v2 ===== */
+.home{max-width:620px;margin:0 auto}
+.hero{text-align:center;padding:18px 0 8px}
+.hero svg{width:84px;height:84px;filter:drop-shadow(0 6px 18px rgba(99,102,241,.45))}
+.hero h2{margin:8px 0 2px;font-size:2.1rem;letter-spacing:.08em;font-weight:800;background:linear-gradient(90deg,#c7d2fe,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#94a3b8;font-size:.95rem}
+.glass{background:rgba(17,28,48,.78);border:1px solid #223150;border-radius:20px;padding:20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.field{width:100%;padding:14px 16px;border-radius:12px;background:#0f1a2e;border:1px solid #2b3c5e;color:#f1f5f9;font:500 1rem Inter,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.field:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(129,140,248,.2)}
+.btn-primary{width:100%;padding:15px;border-radius:14px;font-size:1.05rem;background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 10px 24px -8px rgba(99,102,241,.7);margin:0}
+.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,#4f46e5,#9333ea)}
+.btn-ghost{padding:14px 20px;border-radius:14px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;margin:0}
+.toggle{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#0f1a2e;border:1px solid #2b3c5e;cursor:pointer;margin:12px 0}
+.toggle input{width:18px;height:18px;accent-color:#818cf8}
+.toggle span{display:flex;flex-direction:column;font-weight:600;color:#e2e8f0}
+.toggle small{color:#94a3b8;font-weight:400;font-size:.82rem;margin-top:2px}
+.divider{display:flex;align-items:center;gap:10px;color:#64748b;font-size:.85rem;margin:16px 0 12px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:#223150}
+.join{display:flex;gap:10px}
+.join .field{text-align:center;letter-spacing:.3em;text-transform:uppercase;font-weight:700;max-width:170px}
+.join .btn-ghost{flex:1}
+.section-title{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#818cf8;font-weight:700;margin:26px 0 10px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.step{background:rgba(17,28,48,.78);border:1px solid #223150;border-radius:16px;padding:16px 12px;text-align:center}
+.step .ico{font-size:1.9rem;line-height:1}
+.step .n{display:inline-block;margin-top:8px;width:24px;height:24px;line-height:24px;border-radius:50%;background:#312e81;color:#c7d2fe;font-size:.8rem;font-weight:700}
+.step h4{margin:8px 0 4px;font-size:.95rem;color:#f1f5f9}
+.step p{margin:0;color:#94a3b8;font-size:.82rem;line-height:1.35}
+.ranks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rk{width:86px;border-radius:12px;padding:10px 6px;text-align:center;font-size:.78rem;font-weight:700;color:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);position:relative}
+.rk .big{display:block;font-size:1.15rem;margin-bottom:2px}
+.rk .sub{display:block;font-weight:500;opacity:.85;font-size:.7rem}
+.rk.r1{background:linear-gradient(160deg,#f59e0b,#b45309)}
+.rk.r2{background:linear-gradient(160deg,#0ea5e9,#0369a1)}
+.rk.r3{background:linear-gradient(160deg,#38bdf8,#0c4a6e)}
+.rk.r4{background:linear-gradient(160deg,#27272a,#000);border:1px solid #52525b}
+.rk.r5{background:linear-gradient(160deg,#16a34a,#14532d)}
+.rk.r6{background:linear-gradient(160deg,#9333ea,#4c1d95)}
+.rk.r7{background:linear-gradient(160deg,#64748b,#334155)}
+.rk.r8{background:linear-gradient(160deg,#be123c,#4c0519)}
+.rule-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.chip{background:#0f1a2e;border:1px solid #2b3c5e;border-radius:999px;padding:7px 14px;font-size:.85rem;color:#cbd5e1}
+.chip b{color:#f8fafc}
+.install{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.install div{background:rgba(17,28,48,.78);border:1px solid #223150;border-radius:16px;padding:14px}
+.install h4{margin:0 0 6px;font-size:.95rem;color:#f1f5f9}
+.install p{margin:0;color:#94a3b8;font-size:.82rem;line-height:1.4}
+.foot{text-align:center;color:#64748b;font-size:.8rem;margin:22px 0 6px}
+@media (max-width:560px){.install{grid-template-columns:1fr}.join{flex-direction:column}.join .field{max-width:none}}
 </style>
 </head>
 <body>
@@ -94,36 +144,64 @@ th,td{padding:8px;text-align:center;border-bottom:1px solid #334155;color:#cbd5e
     <div id="info" hidden></div>
   </header>
 
-  <!-- Accueil : créer ou rejoindre une salle -->
-  <section id="lobby" class="panel center">
-    <div class="row"><input type="text" id="name" placeholder="Votre pseudo" maxlength="16"></div>
-    <div class="row"><label><input type="checkbox" id="ext"> Kraken, Baleine blanche et Butin (extension)</label></div>
-    <div class="row"><button onclick="createRoom()">Créer une salle</button></div>
-    <div class="row">ou</div>
-    <div class="row"><input type="text" id="code" class="code" placeholder="CODE" maxlength="4"> <button class="ghost" onclick="joinRoom()">Rejoindre</button></div>
-    <div id="lobbyErr" class="err"></div>
+  <!-- Accueil v2 -->
+  <section id="lobby" class="home">
+    <div class="hero">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="48" fill="#0f1a2e" stroke="url(#g)" stroke-width="3"/>
+        <path d="M50 22c-15 0-25 10-25 23 0 8 4 13 9 16v8c0 3 2 5 5 5h4v4h4v-4h2v4h4v-4h4v4h4v-4h4v-5c0 0 0 0 0 0 0 0 0 0 0-1 5-3 9-8 9-16 0-13-10-23-25-23z" fill="url(#g)"/>
+        <circle cx="39" cy="46" r="7" fill="#0f1a2e"/><circle cx="61" cy="46" r="7" fill="#0f1a2e"/>
+        <path d="M46 61l4 6 4-6z" fill="#0f1a2e"/>
+      </svg>
+      <h2>SKULL3</h2>
+      <p>Jeu de plis entre amis, en ligne</p>
+    </div>
+
+    <div class="glass" style="margin-top:14px">
+      <input id="name" class="field" placeholder="Votre pseudo" maxlength="16">
+      <label class="toggle"><input type="checkbox" id="ext"><span>Extension<small>Kraken · Baleine blanche · Butin</small></span></label>
+      <button class="btn-primary" onclick="createRoom()">Créer une salle</button>
+      <div class="divider">ou rejoindre</div>
+      <div class="join">
+        <input id="code" class="field" placeholder="CODE" maxlength="4">
+        <button class="btn-ghost" onclick="joinRoom()">Rejoindre</button>
+      </div>
+      <div id="lobbyErr" class="err"></div>
+    </div>
+
+    <div class="section-title">Comment jouer</div>
+    <div class="steps">
+      <div class="step"><div class="ico">🎯</div><span class="n">1</span><h4>Annoncez</h4><p>Dites combien de plis vous allez gagner</p></div>
+      <div class="step"><div class="ico">🃏</div><span class="n">2</span><h4>Jouez</h4><p>Suivez la couleur si vous pouvez</p></div>
+      <div class="step"><div class="ico">🏴‍☠️</div><span class="n">3</span><h4>Gagnez le pli</h4><p>La carte la plus forte l'emporte</p></div>
+      <div class="step"><div class="ico">💰</div><span class="n">4</span><h4>Marquez</h4><p>Annonce exacte : +20 par pli</p></div>
+    </div>
+    <div class="rule-row">
+      <span class="chip">Réussi <b>+20 / pli</b></span>
+      <span class="chip">Raté <b>−10 / pli d'écart</b></span>
+      <span class="chip">10 manches max</span>
+    </div>
+
+    <div class="section-title">Ordre de puissance</div>
+    <div class="ranks">
+      <div class="rk r1"><span class="big">☠️</span>Skull King<span class="sub">bat les Pirates</span></div>
+      <div class="rk r2"><span class="big">🏴‍☠️</span>Pirates<span class="sub">battent les Sirènes</span></div>
+      <div class="rk r3"><span class="big">🧜‍♀️</span>Sirènes<span class="sub">battent le Skull King</span></div>
+      <div class="rk r4"><span class="big">14</span>Atout<span class="sub">noir, 14 à 1</span></div>
+      <div class="rk r5"><span class="big">14</span>Couleurs<span class="sub">selon la 1re carte</span></div>
+      <div class="rk r6"><span class="big">🐯</span>Tigresse<span class="sub">Pirate ou Fuite</span></div>
+      <div class="rk r7"><span class="big">🏳️</span>Fuites<span class="sub">perdent contre tout</span></div>
+      <div class="rk r8"><span class="big">💎</span>Butin<span class="sub">extension, alliance +20</span></div>
+    </div>
+
+    <div class="section-title">Installer l'appli</div>
+    <div class="install">
+      <div><h4>🍎 iPhone (Safari)</h4><p>Partager → <b>Sur l'écran d'accueil</b> → Ajouter</p></div>
+      <div><h4>🤖 Android (Chrome)</h4><p>⋮ → <b>Installer l'application</b></p></div>
+    </div>
+    <div class="foot">Une connexion internet est nécessaire pour jouer.</div>
   </section>
-
-  <details class="panel" open>
-    <summary>Installer SKULL3 sur votre écran d'accueil</summary>
-    <p><b>iPhone (Safari)</b> : ouvrez ce lien dans Safari, appuyez sur le bouton <b>Partager</b> (le carré avec la flèche), puis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</p>
-    <p><b>Android (Chrome)</b> : ouvrez ce lien dans Chrome, appuyez sur <b>⋮</b> en haut à droite, puis <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>.</p>
-    <p class="small">L'icône SKULL3 s'ouvre ensuite en plein écran, comme une appli. Le jeu a besoin d'une connexion internet pour jouer.</p>
-  </details>
-
-  <details class="panel" open>
-    <summary>Comment jouer (en 1 minute)</summary>
-    <ol>
-      <li><b>Le but</b> : marquer le plus de points possible sur 10 manches maximum.</li>
-      <li><b>Une manche</b> : la manche 1 donne 1 carte à chacun, la manche 2 donne 2 cartes, et ainsi de suite.</li>
-      <li><b>Annoncer</b> : avant de jouer, chacun annonce combien de <b>plis</b> il pense gagner exactement. Un pli = un tour où chacun pose une carte.</li>
-      <li><b>Jouer</b> : le premier joueur pose une carte, puis les autres dans l'ordre. Si vous avez la couleur demandée, vous devez la jouer.</li>
-      <li><b>Gagner le pli</b> : la carte la plus forte l'emporte (voir l'ordre plus bas). Le gagnant ouvre le pli suivant.</li>
-      <li><b>Score</b> : annonce réussie = <b>+20 points par pli</b> annoncé (0 pli annoncé réussi = +10 × numéro de la manche). Annonce ratée = <b>-10 points par pli d'écart</b> (0 raté = -10 × numéro de la manche).</li>
-      <li><b>Bonus</b> (si votre annonce est réussie) : Sirène qui prend le Skull King +40, Pirate qui prend le Skull King +30, Skull King qui prend chaque Pirate +30. Chaque <b>14</b> remporté dans un pli : <b>+10</b> pour une couleur, <b>+20</b> pour l'Atout.</li>
-      <li><b>Astuce</b> : annoncer 0 est souvent le plus sûr. Si l'annonce interdite apparaît, c'est que le total des annonces ne doit pas égaler le nombre de cartes de la manche.</li>
-    </ol>
-  </details>
 
   <!-- Salle d'attente -->
   <section id="room" class="panel center" hidden>
@@ -156,24 +234,6 @@ th,td{padding:8px;text-align:center;border-bottom:1px solid #334155;color:#cbd5e
     </details>
   </section>
 
-  <details class="panel">
-    <summary>Ordre de puissance des cartes (du plus fort au plus faible)</summary>
-    <ol>
-      <li><b>Skull King</b> : bat les Pirates, mais est battu par les Sirènes.</li>
-      <li><b>Pirates</b> (5 cartes) : battent les Sirènes, mais sont battus par le Skull King.</li>
-      <li><b>Sirènes</b> (2 cartes) : battent le Skull King, mais sont battues par les Pirates.</li>
-      <li><b>Atout (Noir)</b> de 14 à 1 : bat toutes les couleurs.</li>
-      <li><b>Jaune, Vert, Violet</b> de 14 à 1 : seule la couleur demandée par la première carte numérotée compte.</li>
-      <li><b>Fuites</b> (5 cartes) : perdent contre tout le reste. Elles servent à se défausser.</li>
-      <li><b>Butin</b> (extension, 2 cartes) : se joue comme une Fuite.</li>
-    </ol>
-    <ul>
-      <li>Si le Skull King, un Pirate et une Sirène sont dans le même pli, la première spéciale jouée gagne.</li>
-      <li><b>Tigresse</b> : vous choisissez en la jouant si elle vaut Pirate ou Fuite.</li>
-      <li><b>Kraken</b> (extension) : annule le pli, personne ne le gagne. <b>Baleine blanche</b> (extension) : retire tous les numéros du pli.</li>
-      <li><b>Butin</b> (extension) : se joue comme une Fuite. Si quelqu'un le capture, vous formez une alliance : si vous réussissez tous les deux votre annonce, vous gagnez +20 chacun.</li>
-    </ul>
-  </details>
 </div>
 
 <script src="/socket.io/socket.io.js"></script>
