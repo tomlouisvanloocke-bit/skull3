@@ -75,7 +75,8 @@ function bonusFor(tr, w) {
   if (we === 'mermaid' && hasSK) b += 40;
   if (we === 'pirate' && hasSK) b += 30;
   if (we === 'sk') b += 30 * pirates;
-  if (e.c.t === 'num' && e.c.s === 'noir' && e.c.v === 14) b += 10;
+  // Chaque 14 capturé dans le pli : +10 (couleur) ou +20 (Atout) pour celui qui remporte le pli
+  tr.forEach(x => { if (x.c.t === 'num' && x.c.v === 14) b += x.c.s === 'noir' ? 20 : 10; });
   return b;
 }
 function legalIdx(g, i) {
