@@ -364,4 +364,4 @@ io.on('connection', sock => {
 });
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log('Skull King en ligne sur le port ' + PORT));
+server.listen(PORT, () => console.log('SKULL3 en ligne sur le port ' + PORT));
