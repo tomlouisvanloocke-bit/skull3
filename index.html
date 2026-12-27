@@ -151,7 +151,7 @@ th,td{padding:8px;text-align:center;border-bottom:1px solid #334155;color:#cbd5e
       <div id="hand" class="hand"></div>
     </div>
     <details class="panel" open>
-      <summary>Journal des manches</summary>
+      <summary>Classement</summary>
       <div id="journal" style="margin-top:10px"></div>
     </details>
   </section>
@@ -338,13 +338,11 @@ function renderStatus() {
 }
 function renderJournal() {
   const el = $('journal');
-  if (!S.log || !S.log.length) { el.innerHTML = '<span class="small">Aucune manche terminée.</span>'; return; }
-  let h = '<table><tr><th>Manche</th>' + S.players.map(p => '<th>' + p.name + '</th>').join('') + '</tr>';
-  S.log.forEach(l => {
-    h += '<tr><td>' + l.manche + '</td>' + l.joueurs.map(j => '<td>' + j.annonce + '/' + j.plis + ' (' + (j.gain >= 0 ? '+' : '') + j.gain + ') = ' + j.score + '</td>').join('') + '</tr>';
-  });
-  h += '</table><div class="small">Format : annonce/plis (gain) = total</div>';
-  el.innerHTML = h;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const order = S.players.map((p, i) => ({ n: p.name, s: S.score[i] || 0 })).sort((a, b) => b.s - a.s);
+  el.innerHTML = '<table><tr><th>Rang</th><th>Joueur</th><th>Points</th></tr>' +
+    order.map((o, k) => `<tr><td>${k + 1}</td><td>${esc(o.n)}</td><td><b>${o.s}</b></td></tr>`).join('') +
+    '</table>';
 }
 </script>
 </body>
