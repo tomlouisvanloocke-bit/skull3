@@ -20,7 +20,7 @@ function buildDeck(ext) {
   for (let i = 0; i < 2; i++) d.push({ t: 'mermaid' });
   d.push({ t: 'sk' });
   d.push({ t: 'tigress' });
-  if (ext) { d.push({ t: 'kraken' }); d.push({ t: 'whale' }); }
+  if (ext) { d.push({ t: 'kraken' }); d.push({ t: 'whale' }); d.push({ t: 'loot' }); d.push({ t: 'loot' }); }
   for (let i = 0; i < 5; i++) d.push({ t: 'escape' });
   return d;
 }
@@ -34,11 +34,11 @@ function shuffle(a) {
 function lab(c) {
   if (c.t === 'num') return String(c.v);
   if (c.t === 'tigress') return 'Tigresse' + (c.as ? ' (' + (c.as === 'pirate' ? 'Pirate' : 'Fuite') + ')' : '');
-  return { pirate: 'Pirate', mermaid: 'Sirène', sk: 'Skull King', escape: 'Fuite', kraken: 'Kraken', whale: 'Baleine blanche' }[c.t];
+  return { pirate: 'Pirate', mermaid: 'Sirène', sk: 'Skull King', escape: 'Fuite', kraken: 'Kraken', whale: 'Baleine blanche', loot: 'Butin' }[c.t];
 }
 function rank(c) {
   if (c.t === 'num') return c.v + (c.s === 'noir' ? 20 : 0);
-  return { pirate: 30, sk: 40, mermaid: 25, tigress: 28, escape: 0, kraken: 35, whale: 5 }[c.t];
+  return { pirate: 30, sk: 40, mermaid: 25, tigress: 28, escape: 0, kraken: 35, whale: 5, loot: 0 }[c.t];
 }
 function effType(e) {
   if (e.c.t === 'tigress') return e.c.as === 'pirate' ? 'pirate' : 'escape';
@@ -154,7 +154,7 @@ function newGame(room) {
   const n = room.players.length;
   room.game = {
     n, phase: 'bid', round: 0,
-    maxRounds: Math.min(10, Math.floor((70 + (room.ext ? 2 : 0)) / n)),
+    maxRounds: Math.min(10, Math.floor((room.ext ? 74 : 70) / n)),
     dealer: 0, leader: 0, turn: 0, bidOrder: [], bidK: 0, hands: [],
     bids: Array(n).fill(null), won: Array(n).fill(0), bonus: Array(n).fill(0),
     delta: Array(n).fill(0), score: Array(n).fill(0),
@@ -176,7 +176,7 @@ function startRound(room) {
   g.won = Array(n).fill(0);
   g.bonus = Array(n).fill(0);
   g.delta = Array(n).fill(0);
-  g.trick = []; g.roundTricks = []; g.bidK = 0; g.phase = 'bid';
+  g.trick = []; g.roundTricks = []; g.alliances = []; g.bidK = 0; g.phase = 'bid';
   g.bidOrder = Array.from({ length: n }, (_, k) => (g.leader + k) % n);
 }
 function placeBid(room, i, v) {
@@ -209,6 +209,8 @@ function finishTrick(room) {
     w = winnerOf(g.trick);
     g.won[w]++;
     g.bonus[w] += bonusFor(g.trick, w);
+    // Butin : celui qui le joue et celui qui le capture forment une alliance
+    g.trick.forEach(e => { if (e.c.t === 'loot' && e.p !== w) g.alliances.push([e.p, w]); });
   }
   g.roundTricks.push({
     gagnant: room.players[w].name, annule,
@@ -231,8 +233,12 @@ function scoreRound(room) {
     const b = g.bids[i], w = g.won[i];
     if (b === w) g.delta[i] = b === 0 ? 10 * g.round : 20 * b + g.bonus[i];
     else g.delta[i] = b === 0 ? -10 * g.round : -10 * Math.abs(b - w);
-    g.score[i] += g.delta[i];
   }
+  // Alliance Butin : +20 à chacun si les deux ont réussi leur annonce
+  g.alliances.forEach(([a, b]) => {
+    if (g.bids[a] === g.won[a] && g.bids[b] === g.won[b]) { g.delta[a] += 20; g.delta[b] += 20; }
+  });
+  for (let i = 0; i < g.n; i++) g.score[i] += g.delta[i];
   g.log.push({
     manche: g.round, plis: g.roundTricks,
     joueurs: room.players.map((p, i) => ({ nom: p.name, annonce: g.bids[i], plis: g.won[i], gain: g.delta[i], score: g.score[i] })),

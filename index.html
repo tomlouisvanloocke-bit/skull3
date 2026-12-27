@@ -97,7 +97,7 @@ th,td{padding:8px;text-align:center;border-bottom:1px solid #334155;color:#cbd5e
   <!-- Accueil : créer ou rejoindre une salle -->
   <section id="lobby" class="panel center">
     <div class="row"><input type="text" id="name" placeholder="Votre pseudo" maxlength="16"></div>
-    <div class="row"><label><input type="checkbox" id="ext"> Kraken et Baleine blanche</label></div>
+    <div class="row"><label><input type="checkbox" id="ext"> Kraken, Baleine blanche et Butin (extension)</label></div>
     <div class="row"><button onclick="createRoom()">Créer une salle</button></div>
     <div class="row">ou</div>
     <div class="row"><input type="text" id="code" class="code" placeholder="CODE" maxlength="4"> <button class="ghost" onclick="joinRoom()">Rejoindre</button></div>
@@ -165,11 +165,13 @@ th,td{padding:8px;text-align:center;border-bottom:1px solid #334155;color:#cbd5e
       <li><b>Atout (Noir)</b> de 14 à 1 : bat toutes les couleurs.</li>
       <li><b>Jaune, Vert, Violet</b> de 14 à 1 : seule la couleur demandée par la première carte numérotée compte.</li>
       <li><b>Fuites</b> (5 cartes) : perdent contre tout le reste. Elles servent à se défausser.</li>
+      <li><b>Butin</b> (extension, 2 cartes) : se joue comme une Fuite.</li>
     </ol>
     <ul>
       <li>Si le Skull King, un Pirate et une Sirène sont dans le même pli, la première spéciale jouée gagne.</li>
       <li><b>Tigresse</b> : vous choisissez en la jouant si elle vaut Pirate ou Fuite.</li>
       <li><b>Kraken</b> (extension) : annule le pli, personne ne le gagne. <b>Baleine blanche</b> (extension) : retire tous les numéros du pli.</li>
+      <li><b>Butin</b> (extension) : se joue comme une Fuite. Si quelqu'un le capture, vous formez une alliance : si vous réussissez tous les deux votre annonce, vous gagnez +20 chacun.</li>
     </ul>
   </details>
 </div>
@@ -189,7 +191,7 @@ let pendingIdx = null;
 function lab(c) {
   if (c.t === 'num') return String(c.v);
   if (c.t === 'tigress') return 'Tigresse' + (c.as ? ' (' + (c.as === 'pirate' ? 'Pirate' : 'Fuite') + ')' : '');
-  return { pirate: 'Pirate', mermaid: 'Sirène', sk: 'Skull King', escape: 'Fuite', kraken: 'Kraken', whale: 'Baleine blanche' }[c.t];
+  return { pirate: 'Pirate', mermaid: 'Sirène', sk: 'Skull King', escape: 'Fuite', kraken: 'Kraken', whale: 'Baleine blanche', loot: 'Butin' }[c.t];
 }
 function cardHTML(c, xc = '', attr = '', style = '') {
   const top = c.t === 'num' ? SUITNAME[c.s] : 'Spécial';
